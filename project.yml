@@ -1,0 +1,30 @@
+
+name: RohachTranslate
+
+options:
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  RohachTranslate:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    dependencies:
+      - target: RohachKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rohach.translate
+
+  RohachKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Keyboard
+    info:
+      path: Keyboard/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rohach.translate.keyboard
+        APPLICATION_EXTENSION_API_ONLY: YES
